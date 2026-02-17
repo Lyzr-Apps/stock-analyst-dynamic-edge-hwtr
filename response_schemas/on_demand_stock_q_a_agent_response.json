@@ -1,0 +1,48 @@
+{
+  "agent_name": "On-Demand Stock Q&A Agent",
+  "agent_id": "6994abfaf494b62499364aa6",
+  "description": "Answers ad-hoc user questions about specific stocks, analyst ratings, earnings, and fundamentals in a conversational chat interface.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "answer": "string",
+      "tickers_analyzed": [
+        "string"
+      ],
+      "key_metrics": [
+        {
+          "metric_name": "string",
+          "value": "string",
+          "context": "string"
+        }
+      ],
+      "sentiment": "string",
+      "data_freshness": "string",
+      "follow_up_suggestions": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "result": {
+      "answer": "The detailed answer to the user's question",
+      "tickers_analyzed": [
+        "sample string"
+      ],
+      "key_metrics": [
+        {
+          "metric_name": "Name of the metric",
+          "value": "Value of the metric",
+          "context": "Context for the metric value"
+        }
+      ],
+      "sentiment": "Overall sentiment assessment (bullish/bearish/neutral/mixed)",
+      "data_freshness": "How recent the data is",
+      "follow_up_suggestions": [
+        "sample string"
+      ]
+    }
+  }
+}

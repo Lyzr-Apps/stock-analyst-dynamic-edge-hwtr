@@ -1,0 +1,58 @@
+{
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "User Input / Schedule Trigger",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "daily_stock_agent",
+      "type": "Agent",
+      "label": "Daily Stock Analysis Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6994ac13277b422741401c6d",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "schedule": {
+        "schedule_id": "6994ac19399dfadeac378ed0",
+        "cron_expression": "0 7 * * *",
+        "timezone": "America/New_York",
+        "next_run": "2026-02-18T07:00:00-05:00"
+      }
+    },
+    {
+      "id": "ondemand_qa_agent",
+      "type": "Agent",
+      "label": "On-Demand Stock Q&A Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6994abfaf494b62499364aa6",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": []
+    },
+    {
+      "id": "email_output",
+      "type": "Output",
+      "label": "Email Briefing",
+      "nodeCategory": "end"
+    },
+    {
+      "id": "chat_output",
+      "type": "Output",
+      "label": "Chat Response",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    { "source": "input_node", "target": "daily_stock_agent" },
+    { "source": "input_node", "target": "ondemand_qa_agent" },
+    { "source": "daily_stock_agent", "target": "email_output" },
+    { "source": "ondemand_qa_agent", "target": "chat_output" }
+  ]
+}

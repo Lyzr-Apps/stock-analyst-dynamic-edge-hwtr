@@ -1,0 +1,40 @@
+{
+  "agents": [
+    {
+      "agent_id": "6994ac13277b422741401c6d",
+      "name": "Daily Stock Analysis Agent",
+      "node_id": "daily_stock_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "response_schema_file": "response_schemas/daily_stock_analysis_agent_response.json"
+    },
+    {
+      "agent_id": "6994abfaf494b62499364aa6",
+      "name": "On-Demand Stock Q&A Agent",
+      "node_id": "ondemand_qa_agent",
+      "provider": "perplexity",
+      "model": "sonar-pro",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "response_schema_file": "response_schemas/on_demand_stock_q_a_agent_response.json"
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "6994ac19399dfadeac378ed0",
+      "agent_id": "6994ac13277b422741401c6d",
+      "agent_name": "Daily Stock Analysis Agent",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "message": "Analyze the following watchlist stocks for significant changes: AAPL, MSFT, GOOGL, AMZN, TSLA. Send the briefing email to the configured recipient. Include analyst rating changes, earnings updates, and fundamental shifts. Only highlight significant changes.",
+      "is_active": true,
+      "next_run_time": "2026-02-18T07:00:00-05:00",
+      "max_retries": 2,
+      "retry_delay": 300
+    }
+  ]
+}

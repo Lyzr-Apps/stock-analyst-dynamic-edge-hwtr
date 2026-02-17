@@ -1,0 +1,50 @@
+{
+  "agent_name": "Daily Stock Analysis Agent",
+  "agent_id": "6994ac13277b422741401c6d",
+  "description": "Researches each stock in the user's watchlist for analyst rating changes, earnings updates, and fundamental shifts. Compiles an alert-focused briefing highlighting only significant changes and action items, then sends it via email.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "briefing_date": "string",
+      "total_alerts": "number",
+      "action_items_count": "number",
+      "informational_count": "number",
+      "stock_alerts": [
+        {
+          "ticker": "string",
+          "change_type": "string",
+          "severity": "string",
+          "summary": "string",
+          "details": "string",
+          "source": "string"
+        }
+      ],
+      "portfolio_status": "string",
+      "email_sent": "boolean",
+      "email_recipient": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "briefing_date": "Date of the analysis",
+      "total_alerts": 0,
+      "action_items_count": 0,
+      "informational_count": 0,
+      "stock_alerts": [
+        {
+          "ticker": "Stock ticker symbol",
+          "change_type": "Type of change detected",
+          "severity": "Alert severity level",
+          "summary": "Brief summary of the change",
+          "details": "Detailed explanation of the change",
+          "source": "Source of information"
+        }
+      ],
+      "portfolio_status": "Overall portfolio status summary",
+      "email_sent": false,
+      "email_recipient": "Email address the briefing was sent to"
+    }
+  }
+}
